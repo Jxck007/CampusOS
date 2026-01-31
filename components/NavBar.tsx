@@ -23,17 +23,12 @@ export function NavBar() {
     { href: "/portfolio", label: "Portfolio" },
   ];
 
-  const facultyLinks = [{ href: "/faculty", label: "Dashboard" }];
-
-  const adminLinks = [
-    { href: "/admin", label: "Dashboard" },
-  ];
+  // Simplified: faculty view removed; admin users see admin dashboard
+  const adminLinks = [{ href: "/admin", label: "Dashboard" }];
 
   const links = user
     ? user.role === "student"
       ? studentLinks
-      : user.role === "faculty"
-      ? facultyLinks
       : adminLinks
     : publicLinks;
 
